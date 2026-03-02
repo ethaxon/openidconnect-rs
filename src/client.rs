@@ -456,6 +456,47 @@ where
         }
     }
 
+    /// Set the [RFC 8628](https://tools.ietf.org/html/rfc8628) device authorization endpoint used
+    /// for the Device Authorization Flow.
+    ///
+    /// See [`exchange_device_code()`](Self::exchange_device_code).
+    pub fn set_device_authorization_url_option(
+        self,
+        device_authorization_url: Option<DeviceAuthorizationUrl>,
+    ) -> Client<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        EndpointMaybeSet,
+        HasIntrospectionUrl,
+        HasRevocationUrl,
+        HasTokenUrl,
+        HasUserInfoUrl,
+    > {
+        Client {
+            oauth2_client: self
+                .oauth2_client
+                .set_device_authorization_url_option(device_authorization_url),
+            client_id: self.client_id,
+            client_secret: self.client_secret,
+            issuer: self.issuer,
+            userinfo_endpoint: self.userinfo_endpoint,
+            jwks: self.jwks,
+            id_token_signing_algs: self.id_token_signing_algs,
+            use_openid_scope: self.use_openid_scope,
+            _phantom: PhantomData,
+        }
+    }
+
     /// Set the [RFC 7662](https://tools.ietf.org/html/rfc7662) introspection endpoint.
     ///
     /// See [`introspect()`](Self::introspect).
@@ -483,6 +524,46 @@ where
     > {
         Client {
             oauth2_client: self.oauth2_client.set_introspection_url(introspection_url),
+            client_id: self.client_id,
+            client_secret: self.client_secret,
+            issuer: self.issuer,
+            userinfo_endpoint: self.userinfo_endpoint,
+            jwks: self.jwks,
+            id_token_signing_algs: self.id_token_signing_algs,
+            use_openid_scope: self.use_openid_scope,
+            _phantom: PhantomData,
+        }
+    }
+
+    /// Set the [RFC 7662](https://tools.ietf.org/html/rfc7662) introspection endpoint.
+    ///
+    /// See [`introspect()`](Self::introspect).
+    pub fn set_introspection_url_option(
+        self,
+        introspection_url: Option<IntrospectionUrl>,
+    ) -> Client<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        HasDeviceAuthUrl,
+        EndpointMaybeSet,
+        HasRevocationUrl,
+        HasTokenUrl,
+        HasUserInfoUrl,
+    > {
+        Client {
+            oauth2_client: self
+                .oauth2_client
+                .set_introspection_url_option(introspection_url),
             client_id: self.client_id,
             client_secret: self.client_secret,
             issuer: self.issuer,
@@ -543,6 +624,44 @@ where
         }
     }
 
+    /// Set the [RFC 7009](https://tools.ietf.org/html/rfc7009) revocation endpoint.
+    ///
+    /// See [`revoke_token()`](Self::revoke_token).
+    pub fn set_revocation_url_option(
+        self,
+        revocation_url: Option<RevocationUrl>,
+    ) -> Client<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        HasDeviceAuthUrl,
+        HasIntrospectionUrl,
+        EndpointMaybeSet,
+        HasTokenUrl,
+        HasUserInfoUrl,
+    > {
+        Client {
+            oauth2_client: self.oauth2_client.set_revocation_url_option(revocation_url),
+            client_id: self.client_id,
+            client_secret: self.client_secret,
+            issuer: self.issuer,
+            userinfo_endpoint: self.userinfo_endpoint,
+            jwks: self.jwks,
+            id_token_signing_algs: self.id_token_signing_algs,
+            use_openid_scope: self.use_openid_scope,
+            _phantom: PhantomData,
+        }
+    }
+
     /// Set the token endpoint.
     ///
     /// The client uses the token endpoint to exchange an authorization code for an access token,
@@ -573,6 +692,47 @@ where
     > {
         Client {
             oauth2_client: self.oauth2_client.set_token_uri(token_uri),
+            client_id: self.client_id,
+            client_secret: self.client_secret,
+            issuer: self.issuer,
+            userinfo_endpoint: self.userinfo_endpoint,
+            jwks: self.jwks,
+            id_token_signing_algs: self.id_token_signing_algs,
+            use_openid_scope: self.use_openid_scope,
+            _phantom: PhantomData,
+        }
+    }
+
+    /// Set the token endpoint.
+    ///
+    /// The client uses the token endpoint to exchange an authorization code for an access token,
+    /// typically with client authentication. This URL is used in
+    /// all standard OAuth2 flows except the
+    /// [Implicit Grant](https://tools.ietf.org/html/rfc6749#section-4.2).
+    pub fn set_token_uri_option(
+        self,
+        token_uri: Option<TokenUrl>,
+    ) -> Client<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        HasDeviceAuthUrl,
+        HasIntrospectionUrl,
+        HasRevocationUrl,
+        EndpointMaybeSet,
+        HasUserInfoUrl,
+    > {
+        Client {
+            oauth2_client: self.oauth2_client.set_token_uri_option(token_uri),
             client_id: self.client_id,
             client_secret: self.client_secret,
             issuer: self.issuer,
@@ -615,6 +775,44 @@ where
             client_secret: self.client_secret,
             issuer: self.issuer,
             userinfo_endpoint: Some(userinfo_endpoint),
+            jwks: self.jwks,
+            id_token_signing_algs: self.id_token_signing_algs,
+            use_openid_scope: self.use_openid_scope,
+            _phantom: PhantomData,
+        }
+    }
+
+    /// Set the user info endpoint.
+    ///
+    /// See [`user_info()`](Self::user_info).
+    pub fn set_user_info_url_option(
+        self,
+        userinfo_endpoint: Option<UserInfoUrl>,
+    ) -> Client<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        HasDeviceAuthUrl,
+        HasIntrospectionUrl,
+        HasRevocationUrl,
+        HasTokenUrl,
+        EndpointMaybeSet,
+    > {
+        Client {
+            oauth2_client: self.oauth2_client,
+            client_id: self.client_id,
+            client_secret: self.client_secret,
+            issuer: self.issuer,
+            userinfo_endpoint,
             jwks: self.jwks,
             id_token_signing_algs: self.id_token_signing_algs,
             use_openid_scope: self.use_openid_scope,
@@ -1055,6 +1253,92 @@ where
     }
 }
 
+/// Methods requiring a optional device authorization endpoint.
+impl<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        HasIntrospectionUrl,
+        HasRevocationUrl,
+        HasTokenUrl,
+        HasUserInfoUrl,
+    >
+    Client<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        EndpointMaybeSet,
+        HasIntrospectionUrl,
+        HasRevocationUrl,
+        HasTokenUrl,
+        HasUserInfoUrl,
+    >
+where
+    AC: AdditionalClaims,
+    AD: AuthDisplay,
+    GC: GenderClaim,
+    JE: JweContentEncryptionAlgorithm<
+        KeyType = <K::SigningAlgorithm as JwsSigningAlgorithm>::KeyType,
+    >,
+    K: JsonWebKey,
+    P: AuthPrompt,
+    TE: ErrorResponse + 'static,
+    TR: TokenResponse<AC, GC, JE, K::SigningAlgorithm>,
+    TIR: TokenIntrospectionResponse,
+    RT: RevocableToken,
+    TRE: ErrorResponse + 'static,
+    HasAuthUrl: EndpointState,
+    HasIntrospectionUrl: EndpointState,
+    HasRevocationUrl: EndpointState,
+    HasTokenUrl: EndpointState,
+    HasUserInfoUrl: EndpointState,
+{
+    /// Begin the [RFC 8628](https://tools.ietf.org/html/rfc8628) Device Authorization Flow and
+    /// retrieve a Device Authorization Response.
+    ///
+    /// Requires
+    /// [`set_device_authorization_url_option()`](Self::set_device_authorization_url_option) to have
+    /// been previously called to set the device authorization endpoint.
+    ///
+    /// See [`exchange_device_access_token()`](Self::exchange_device_access_token).
+    pub fn exchange_device_code<'a>(
+        &'a self,
+    ) -> Result<DeviceAuthorizationRequest<'a, TE>, ConfigurationError> {
+        let request = self.oauth2_client.exchange_device_code()?;
+        if self.use_openid_scope {
+            Ok(request.add_scope(Scope::new(OPENID_SCOPE.to_string())))
+        } else {
+            Ok(request)
+        }
+    }
+
+    /// Return the [RFC 8628](https://tools.ietf.org/html/rfc8628) device authorization endpoint
+    /// used for the Device Authorization Flow.
+    ///
+    /// See [`exchange_device_code()`](Self::exchange_device_code).
+    pub fn device_authorization_url(&self) -> Option<&DeviceAuthorizationUrl> {
+        self.oauth2_client.device_authorization_url()
+    }
+}
+
 /// Methods requiring a device authorization endpoint.
 impl<
         AC,
@@ -1212,6 +1496,82 @@ where
     }
 }
 
+/// Methods requiring an optional introspection endpoint.
+impl<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        HasDeviceAuthUrl,
+        HasRevocationUrl,
+        HasTokenUrl,
+        HasUserInfoUrl,
+    >
+    Client<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        HasDeviceAuthUrl,
+        EndpointMaybeSet,
+        HasRevocationUrl,
+        HasTokenUrl,
+        HasUserInfoUrl,
+    >
+where
+    AC: AdditionalClaims,
+    AD: AuthDisplay,
+    GC: GenderClaim,
+    JE: JweContentEncryptionAlgorithm<
+        KeyType = <K::SigningAlgorithm as JwsSigningAlgorithm>::KeyType,
+    >,
+    K: JsonWebKey,
+    P: AuthPrompt,
+    TE: ErrorResponse + 'static,
+    TR: TokenResponse<AC, GC, JE, K::SigningAlgorithm>,
+    TIR: TokenIntrospectionResponse,
+    RT: RevocableToken,
+    TRE: ErrorResponse + 'static,
+    HasAuthUrl: EndpointState,
+    HasDeviceAuthUrl: EndpointState,
+    HasRevocationUrl: EndpointState,
+    HasTokenUrl: EndpointState,
+    HasUserInfoUrl: EndpointState,
+{
+    /// Retrieve metadata for an access token using the
+    /// [`RFC 7662`](https://tools.ietf.org/html/rfc7662) introspection endpoint.
+    ///
+    /// Requires [`set_introspection_url_option()`](Self::set_introspection_url_option) to have been previously
+    /// called to set the introspection endpoint.
+    pub fn introspect<'a>(
+        &'a self,
+        token: &'a AccessToken,
+    ) -> Result<IntrospectionRequest<'a, TE, TIR>, ConfigurationError> {
+        self.oauth2_client.introspect(token)
+    }
+
+    /// Return the [RFC 7662](https://tools.ietf.org/html/rfc7662) introspection endpoint.
+    pub fn introspection_url(&self) -> Option<&IntrospectionUrl> {
+        self.oauth2_client.introspection_url()
+    }
+}
+
 /// Methods requiring a revocation endpoint.
 impl<
         AC,
@@ -1286,6 +1646,82 @@ where
     ///
     /// See [`revoke_token()`](Self::revoke_token()).
     pub fn revocation_url(&self) -> &RevocationUrl {
+        self.oauth2_client.revocation_url()
+    }
+}
+
+/// Methods requiring an optional revocation endpoint.
+impl<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        HasDeviceAuthUrl,
+        HasIntrospectionUrl,
+        HasTokenUrl,
+        HasUserInfoUrl,
+    >
+    Client<
+        AC,
+        AD,
+        GC,
+        JE,
+        K,
+        P,
+        TE,
+        TR,
+        TIR,
+        RT,
+        TRE,
+        HasAuthUrl,
+        HasDeviceAuthUrl,
+        HasIntrospectionUrl,
+        EndpointMaybeSet,
+        HasTokenUrl,
+        HasUserInfoUrl,
+    >
+where
+    AC: AdditionalClaims,
+    AD: AuthDisplay,
+    GC: GenderClaim,
+    JE: JweContentEncryptionAlgorithm<
+        KeyType = <K::SigningAlgorithm as JwsSigningAlgorithm>::KeyType,
+    >,
+    K: JsonWebKey,
+    P: AuthPrompt,
+    TE: ErrorResponse + 'static,
+    TR: TokenResponse<AC, GC, JE, K::SigningAlgorithm>,
+    TIR: TokenIntrospectionResponse,
+    RT: RevocableToken,
+    TRE: ErrorResponse + 'static,
+    HasAuthUrl: EndpointState,
+    HasDeviceAuthUrl: EndpointState,
+    HasIntrospectionUrl: EndpointState,
+    HasTokenUrl: EndpointState,
+    HasUserInfoUrl: EndpointState,
+{
+    /// Retrieve metadata for an access token using the
+    /// [RFC 7662](https://tools.ietf.org/html/rfc7662) revocation endpoint.
+    ///
+    /// Requires [`set_revocation_url_option()`](Self::set_revocation_url_option) to have been previously
+    /// called to set the revocation endpoint.
+    pub fn revoke_token<'a>(
+        &'a self,
+        token: RT,
+    ) -> Result<RevocationRequest<'a, RT, TRE>, ConfigurationError> {
+        self.oauth2_client.revoke_token(token)
+    }
+
+    /// Return the [RFC 7662](https://tools.ietf.org/html/rfc7662) introspection endpoint.
+    pub fn revocation_url(&self) -> Option<&RevocationUrl> {
         self.oauth2_client.revocation_url()
     }
 }
